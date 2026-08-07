@@ -22,6 +22,16 @@ on:
   pull_request:
   workflow_dispatch:
 
+# ⚑ CINTO E SUSPENSÓRIO CONTRA O cp1252.
+#   Cada script já reconfigura a própria saída, mas isso depende de
+#   alguém ter lembrado em cada arquivo — e foi exatamente esse
+#   esquecimento que derrubou o primeiro build no Windows.
+#   Estas duas variáveis valem para TODO processo Python do fluxo,
+#   inclusive os que ainda não existem.
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+
 jobs:
   rodar:
     # ⛔ RODAR SÓ EM LINUX ESCONDEU UM DEFEITO REAL.

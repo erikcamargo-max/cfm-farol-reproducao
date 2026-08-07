@@ -61,12 +61,29 @@
 ════════════════════════════════════════════════════════════════════
 """
 
+import sys
 import argparse
 import math
 import os
 import random
 import sqlite3
 import time
+
+# ⛔ MESMO DEFEITO DO cfm_tools_censo.py, EM OUTRO ARQUIVO.
+#   Este script imprime ═ ⚑ ⛔ ✔ e NÃO importa o censo — então o
+#   conserto de lá não o alcança. No console do Windows (cp1252)
+#   ele morre na primeira linha decorativa.
+#
+# ⚑ A LIÇÃO: consertar a biblioteca compartilhada resolve para quem
+#   passa por ela. Quem não passa continua quebrado, e some da
+#   vista justamente por não estar no caminho que se inspecionou.
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+
 
 # ⚠ SEMENTE FIXA POR BANCO. Sem isto, "reproduzível" é retórica: dois
 #   leitores rodando o mesmo script obteriam dados diferentes e não

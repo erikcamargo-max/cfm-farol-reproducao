@@ -36,6 +36,22 @@ import subprocess
 import sys
 from pathlib import Path
 
+# ⛔ MESMO DEFEITO DO cfm_tools_censo.py, EM OUTRO ARQUIVO.
+#   Este script imprime ═ ⚑ ⛔ ✔ e NÃO importa o censo — então o
+#   conserto de lá não o alcança. No console do Windows (cp1252)
+#   ele morre na primeira linha decorativa.
+#
+# ⚑ A LIÇÃO: consertar a biblioteca compartilhada resolve para quem
+#   passa por ela. Quem não passa continua quebrado, e some da
+#   vista justamente por não estar no caminho que se inspecionou.
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+
+
 AQUI = Path(__file__).resolve().parent
 INSTR = AQUI.parent / "instrumentos"
 SAIDAS = AQUI / "saidas"

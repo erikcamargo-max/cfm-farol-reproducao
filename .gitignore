@@ -14,3 +14,6 @@ __pycache__/
 # nada de banco bruto no repositório
 *.sqlite
 *.sqlite3
+
+# pacotes de transferencia, nao pertencem ao repo
+*.zip
