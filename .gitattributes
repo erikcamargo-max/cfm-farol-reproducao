@@ -1,0 +1,16 @@
+﻿# ════════════════════════════════════════════════════════════════
+#  SEM CONVERSAO DE FIM DE LINHA — os bytes tem que ser os mesmos
+# ════════════════════════════════════════════════════════════════
+#
+# O Git, por padrao, guarda LF e entrega CRLF ao clonar no Windows.
+# Num repositorio comum isso e conveniente. Aqui e destrutivo:
+#
+#   os bytes mudam  ->  o SHA-256 muda  ->  HASHES.txt nao bate
+#
+# E o HASHES.txt existe justamente para ancorar os arquivos no
+# tempo. Uma conveniencia de plataforma nao pode quebrar a unica
+# garantia de integridade que o repositorio oferece.
+#
+# `* -text` desliga a conversao para todos os arquivos.
+
+* -text

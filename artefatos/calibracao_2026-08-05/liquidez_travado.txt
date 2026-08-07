@@ -1,0 +1,70 @@
+══════════════════════════════════════════════════════════════════════
+  CFM — ρ BAIXO É INDEPENDÊNCIA OU PREÇO PARADO?
+══════════════════════════════════════════════════════════════════════
+  Rodado em: 05/08/2026 21:25
+  Janela   : últimos 7 dias
+  Balde    : 15 min
+
+  ⚑ Viés de negociação não-sincronizada (Scholes-Williams 1977;
+    Dimson 1979): preço que não negocia registra retorno ZERO, e
+    zeros artificiais atenuam a correlação medida em direção a
+    zero — mecanicamente, sem que nada no ativo seja independente.
+
+  tokens : 9
+  grade comum : 673 baldes (30/07 01:15 → 06/08 01:15)
+
+══════════════════════════════════════════════════════════════════════
+  1. AS QUATRO MEDIDAS DE PREÇO PARADO
+══════════════════════════════════════════════════════════════════════
+
+  zeros%      retornos EXATAMENTE zero (preço repetiu)
+  distint%    preços distintos ÷ barras válidas
+  trava       maior sequência de preço idêntico consecutivo
+  |ret| p50   amplitude típica ENTRE AS BARRAS ATIVAS
+
+  ⚠ Ativo travado tem zeros alto, distintos baixo, trava longa — e
+    amplitude GRANDE quando se move, porque acumula o movimento de
+    várias barras num salto só.
+
+  TOKEN     BARRAS   ZEROS%  DISTINT%  TRAVA  |ret| p50       p90
+  ---------------------------------------------------------------
+  AKE          672    44.0%     56.0%      9    1.0018%   2.9177%
+  ALLO         672    44.0%     56.0%     10    1.0234%   2.8549%
+  RIF          672    43.3%     56.8%     10    1.0536%   2.8181%
+  EPIC         672    43.2%     56.9%     10    0.9479%   2.6643%
+  KAITO        672    43.0%     57.1%      7    1.0102%   2.6238%
+  BNB          672     0.0%    100.0%      1    0.8804%   2.0581%
+  LINK         672     0.0%    100.0%      1    0.8800%   2.1839%
+  SOL          672     0.0%    100.0%      1    0.8633%   2.0505%
+
+══════════════════════════════════════════════════════════════════════
+  2. ⭐ O TESTE: ρ EM TODAS AS BARRAS vs SÓ NAS ATIVAS
+══════════════════════════════════════════════════════════════════════
+
+  ρ_todas    sobre TODAS as barras — o que o Artigo 7 reportou
+  ρ_ativas   apenas onde os DOIS ativos se moveram
+
+  ρ_ativas ≫ ρ_todas   →  o ρ baixo era ATENUAÇÃO por barra parada
+  ρ_ativas ≈ ρ_todas   →  a independência é REAL
+
+  ⚠ Condicionar em "os dois se moveram" é seleção. Em séries
+    independentes isso NÃO cria correlação, mas reduz a amostra —
+    por isso o mínimo de 40 barras ativas, e a contagem
+    impressa ao lado.
+
+  TOKEN     ρ_TODAS  ρ_ATIVAS        Δ  N_ATIVAS   LEITURA
+  ----------------------------------------------   ------------------------
+  EPIC        0.225     0.307   +0.082       382   ⛔ ATENUAÇÃO (1.36× · 43% parado)
+  RIF         0.238     0.308   +0.070       381   ⛔ ATENUAÇÃO (1.29× · 43% parado)
+  AKE         0.252     0.350   +0.097       376   ⛔ ATENUAÇÃO (1.39× · 44% parado)
+  KAITO       0.264     0.359   +0.094       383   ⛔ ATENUAÇÃO (1.36× · 43% parado)
+  ALLO        0.269     0.361   +0.092       376   ⛔ ATENUAÇÃO (1.34× · 44% parado)
+  BNB         0.700     0.700   +0.000       672   ✔ sem trava — ρ é o que é
+  LINK        0.784     0.784   +0.000       672   ✔ sem trava — ρ é o que é
+  SOL         0.786     0.786   +0.000       672   ✔ sem trava — ρ é o que é
+
+══════════════════════════════════════════════════════════════════════
+  3. O ACHADO DE ATIVOS EFETIVOS SOBREVIVE?
+══════════════════════════════════════════════════════════════════════
+
+  ~ nenhum token com ρ baixo nesta janela. Nada a testar.

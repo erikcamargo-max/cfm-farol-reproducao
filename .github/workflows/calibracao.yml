@@ -1,0 +1,64 @@
+# ════════════════════════════════════════════════════════════════
+#  CALIBRAÇÃO AUTOMÁTICA
+#
+#  ⚑ O QUE ESTE FLUXO ATESTA
+#    Que os instrumentos RODAM numa máquina limpa, sem nenhum
+#    arquivo privado, e que cada um EMITE VEREDITO.
+#
+#  ⛔ O QUE ELE NÃO ATESTA
+#    Que os vereditos estão certos. Isso exige comparar com
+#    `esperado/`, e uma execução única não estabelece taxa de
+#    falso positivo — o Artigo 8 usa vinte sementes por caso.
+#
+#    Um selo verde aqui significa "o instrumento falou", não
+#    "o instrumento acertou". Prometer mais que isso seria o
+#    defeito que o livro documenta.
+# ════════════════════════════════════════════════════════════════
+name: calibracao
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rodar:
+    # ⛔ RODAR SÓ EM LINUX ESCONDEU UM DEFEITO REAL.
+    #   Os instrumentos morriam no Windows com UnicodeEncodeError —
+    #   o console usa cp1252 e os relatórios são feitos de ⛔ ✔ φ ρ.
+    #   Em Linux nunca aparece, porque o padrão já é UTF-8.
+    #
+    # ⚑ O leitor deste repositório provavelmente está no Windows.
+    #   Uma matriz que não inclui a plataforma do leitor testa o
+    #   ambiente errado — é o Artigo 7 aplicado a sistema
+    #   operacional: o farol mede até onde alcança.
+    strategy:
+      fail-fast: false
+      matrix:
+        so: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.so }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Gerar os bancos com verdade plantada
+        working-directory: calibracao
+        run: python gerar_bancos.py
+
+      - name: Rodar os instrumentos contra eles
+        working-directory: calibracao
+        run: python rodar_calibracao.py
+
+      - name: Conferir a integridade dos arquivos
+        run: python gerar_hashes.py --conferir
+
+      - name: Guardar as saídas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: saidas-da-calibracao-${{ matrix.so }}
+          path: calibracao/saidas/

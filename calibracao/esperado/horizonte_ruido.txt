@@ -1,0 +1,80 @@
+══════════════════════════════════════════════════════════════════════
+  CFM — A ARITMÉTICA MUDA EM PRAZO LONGO?
+══════════════════════════════════════════════════════════════════════
+  Rodado em: 05/08/2026 23:32
+  Janela   : últimos 120 dias
+  Custo    : 0.100% por perna (ida e volta)
+
+  ⛔ AVISO DE SELEÇÃO, ANTES DE QUALQUER NÚMERO:
+     a lista de tokens foi construída ao longo do tempo, removendo
+     os que "não andavam". Num teste de MOMENTO isso favorece o
+     resultado de graça. Leia qualquer positivo como TETO.
+
+  tokens : 26
+  grade  : 2,879 horas (120 dias)
+
+══════════════════════════════════════════════════════════════════════
+  1. QUANTO O CUSTO PESA EM CADA PRAZO
+══════════════════════════════════════════════════════════════════════
+
+  O custo é FIXO por operação; o movimento cresce com o prazo. Esta
+  tabela mostra o custo como fração do movimento típico — é ela que
+  diz se a pergunta faz sentido antes de qualquer teste de sinal.
+
+  PRAZO     |RET| p50  |RET| p90   CUSTO/MOV   LEITURA
+  ------------------------------------------   ----------------------
+  4h            1.138      2.805        8.8%   ✔ custo diluído
+  12h           1.921      4.740        5.2%   ✔ custo diluído
+  1d            2.702      6.591        3.7%   ✔ custo diluído
+  3d            4.676     11.598        2.1%   ✔ custo diluído
+  7d            6.846     17.240        1.5%   ✔ custo diluído
+  14d           9.654     22.548        1.0%   ✔ custo diluído
+  30d          14.690     27.340        0.7%   ✔ custo diluído
+
+══════════════════════════════════════════════════════════════════════
+  2. ⭐ MOMENTO TRANSVERSAL — A ORDEM PERSISTE?
+══════════════════════════════════════════════════════════════════════
+
+  Em cada instante t: ordena os tokens pelo retorno dos últimos H.
+  Compra o terço de cima, vende o terço de baixo, segura H.
+  Neutro de mercado — não precisa que o mercado suba.
+  Desconta 0.20% (duas pernas, ida e volta).
+
+  ⚠ JANELAS NÃO SOBREPOSTAS: cada período entra uma vez só. Com
+    entradas a cada hora, 2.800 "observações" seriam a mesma
+    observação repetida, e a mediana pareceria precisa sem ser.
+
+  PRAZO     JANELAS  SPREAD BRUTO   LÍQUIDO   p NULO   VEREDITO
+  --------------------------------------------------   --------------------
+  4h            718       +0.0172   -0.1828   0.2614   ⛔ não passa o nulo
+  12h           238       +0.0428   -0.1572   0.2894   ⛔ não passa o nulo
+  1d            118       +0.1359   -0.0641   0.1844   ⛔ não passa o nulo
+  3d             38       +0.1342   -0.0658   0.3383   ⛔ não passa o nulo
+  7d             16       +0.2211   +0.0211   0.5267   ⛔ não passa o nulo
+  14d             7       +2.0715   +1.8715   0.2239   ⛔ não passa o nulo
+  30d             2             —         —        —   ⚠ poucas janelas
+
+  SPREAD BRUTO = terço de cima menos terço de baixo, em % no
+  período. LÍQUIDO já desconta 0.20%. p NULO = fração de
+  2,000 embaralhamentos que igualam ou superam o real.
+
+══════════════════════════════════════════════════════════════════════
+  VEREDITO
+══════════════════════════════════════════════════════════════════════
+
+  horizontes testados        : 6
+  chance de ao menos 1 falso : 26%  (a 5%, sem correção)
+  limiar corrigido (Bonf.)   : p < 0.0083
+
+  ⛔ NENHUM HORIZONTE SOBREVIVE.
+     O melhor foi 14d: bruto +2.0715%, líquido +1.8715%,
+     p = 0.2239 contra o nulo.
+
+     Diluir o custo em prazo mais longo NÃO revelou borda alguma.
+     A hipótese de que o scalp morria só por causa do custo fica
+     ELIMINADA: em prazo longo o custo pesa pouco e continua não
+     havendo o que colher.
+
+  ⚑ Isto é um resultado, e é forte. Ele fecha a última porta
+    aberta pelo argumento do custo — e fecha com nulo, não com
+    ausência de tentativa.

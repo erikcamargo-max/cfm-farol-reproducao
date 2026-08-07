@@ -1,0 +1,217 @@
+══════════════════════════════════════════════════════════════════════
+  CFM — O CARRY DE FUNDING PAGA O PRÓPRIO CUSTO?
+══════════════════════════════════════════════════════════════════════
+  Rodado em: 05/08/2026 21:27
+  Janela   : últimos 60 dias
+  Custo    : 0.200% round-trip (4 pernas)
+
+══════════════════════════════════════════════════════════════════════
+  1. QUAL O INTERVALO DE CADA PRAÇA?
+══════════════════════════════════════════════════════════════════════
+
+  Sem isto, nada abaixo vale nada. Uma taxa de 0,01% a cada 1h é
+  OITO VEZES uma taxa de 0,01% a cada 8h. Somar as duas como se
+  fossem a mesma coisa foi o que fabricou o "spread de 0,0087%"
+  que quase virou oportunidade em 28/07.
+
+  CORRETORA      SÍMBOLOS   INTERVALOS ENCONTRADOS
+  -----------------------   --------------------------------------
+  binance               5   4h ×5
+  bitget                5   8h ×5
+  bybit                 5   4h ×5
+  gate                  5   8h ×5
+  hyperliquid           5   1h ×5
+  okx                   5   8h ×5
+
+  ⚑ O INTERVALO É DO PAR (praça, símbolo), NUNCA DA PRAÇA SOZINHA.
+    Onde aparecer "MISTURA", aquela corretora usa intervalos
+    diferentes conforme o símbolo — e é exatamente isso que a v1
+    deste script apagou, medindo `DISTINCT funding_ts` por praça e
+    obtendo 1h para todo mundo. A normalização é ×24/intervalo:
+    tratar 8h como 1h infla a taxa por OITO.
+
+══════════════════════════════════════════════════════════════════════
+  2. A COLUNA ESTÁ EM % OU EM FRAÇÃO?
+══════════════════════════════════════════════════════════════════════
+
+  |funding| mediano na coluna : 0.00622590
+  leitura                     : PERCENTUAL (×1)
+  fator aplicado              : ×1
+
+  ⚠ Confundir os dois erra por 100× — e erraria para o lado bonito.
+
+══════════════════════════════════════════════════════════════════════
+  3. A COLUNA HISTÓRICA SERVE DE PROXY?
+══════════════════════════════════════════════════════════════════════
+
+  `exchange_data.funding` é a PREVISÃO, que flutua a cada ~3 min.
+  `funding_liquidado.taxa` é o que foi PAGO. A previsão só serve
+  como proxy se, perto da liquidação, ela convergir para o valor
+  pago. Isso é checável onde as duas existem.
+
+  CORRETORA       PARES  RAZÃO prev/liq  ERRO REL   LEITURA
+  -----------------------------------------------   ------------------------
+  binance            95           1.000      0.0%   ✔ mesma unidade
+  bitget             50           1.000      0.0%   ✔ mesma unidade
+  bybit              95           1.000      0.0%   ✔ mesma unidade
+  gate               50           1.000      0.0%   ✔ mesma unidade
+  hyperliquid       365           8.000    700.0%   ⛔ UNIDADE ERRADA (~8.00×)
+  okx                50           1.000      0.0%   ✔ mesma unidade
+
+  ⛔ UNIDADE INCOMPATÍVEL EM: hyperliquid (~8.00×)
+
+     A previsão e a taxa paga NÃO estão na mesma escala nessas
+     praças. Qualquer diferencial calculado contra elas mede a
+     unidade, não o mercado — e uma razão perto de 8 ou de 1/8 é a
+     assinatura exata da confusão 1h ↔ 8h.
+
+     ⚠ ESTAS PRAÇAS SAEM DO TESTE ABAIXO. Melhor perder um par do
+       que fabricar um achado com ele.
+
+══════════════════════════════════════════════════════════════════════
+  4. TAXA NORMALIZADA — % POR DIA
+══════════════════════════════════════════════════════════════════════
+
+  ⚠ FORA por intervalo não medido: 5 par(es) (praça,símbolo),
+    7,200 leitura(s) — praças: hyperliquid
+    Elas voltam quando `funding_liquidado` tiver liquidações
+    suficientes para medir o intervalo delas.
+
+  CORRETORA       AMOSTRAS   %/DIA p50       p10       p90
+  --------------------------------------------------------
+  binance            7,200    -0.00229  -0.06136   0.05750
+  bitget             7,200     0.00050  -0.02891   0.02945
+  bybit              7,200    -0.00048  -0.05759   0.05853
+  gate               7,200     0.00056  -0.02847   0.02768
+  okx                7,200    -0.00082  -0.02973   0.02788
+
+══════════════════════════════════════════════════════════════════════
+  5. ⭐ ENTRANDO PELO SINAL DO MOMENTO, PAGA?
+══════════════════════════════════════════════════════════════════════
+
+  Em cada instante t, para cada par de praças e cada símbolo:
+  observa-se o SINAL do diferencial e entra-se do lado que paga.
+  Segura H dias. Acumula o diferencial e desconta 0.20%.
+
+  ⚠ A direção é escolhida em t, com o que se sabe em t. Escolher o
+    par e o lado depois de ver o resultado fabricaria uma borda que
+    não existe — e este projeto já matou achados assim antes.
+
+  H (dias)    ENTRADAS     MEDIANA    % > 0        p90   VEREDITO
+  ----------------------------------------------------   ----------------------
+  1             11,800     -0.1901     0.0%    -0.1545   ⛔ não paga
+  3             11,400     -0.1901     0.1%    -0.1189   ⛔ não paga
+  7             10,600     -0.1906     1.8%    -0.0848   ⛔ não paga
+  14             9,200     -0.1916     5.8%    -0.0424   ⛔ não paga
+  30             6,000     -0.1932    10.6%    +0.0073   ⛔ não paga
+
+  H (dias)     N BRUTO  INDEPENDENTES   (janelas que não se sobrepõem, por par)
+  -----------------------------------
+  1             11,800             60
+  3             11,400             20
+  7             10,600              8
+  14             9,200              4  ⚠ poucas
+  30             6,000              2  ⚠ poucas
+
+  MEDIANA = resultado líquido em % do notional, já descontado o
+  custo. p90 = o décimo melhor caso em cada cem.
+
+  ⚠ Com poucas janelas independentes, a mediana é uma medida frouxa.
+    H = 30 em 120 dias de dado são QUATRO períodos — e quatro
+    períodos não distinguem borda de regime de mercado.
+
+──────────────────────────────────────────────────────────────────────
+  5b. POR PAR DE PRAÇAS, em H = 3 dia(s)
+──────────────────────────────────────────────────────────────────────
+
+  ⚠ A mediana agregada acima responde "o carry paga em geral". Não é
+    a pergunta. A pergunta é se ALGUM par paga — e par neutro afoga
+    par bom na mediana.
+
+  ⚠ E COMPARAR COM CONTROLE: a coluna MOEDA entra do lado sorteado
+    em vez do lado que o sinal indica. Se as duas colunas derem
+    igual, seguir o sinal não acrescenta nada — o que sobrar é
+    deriva estrutural, não decisão.
+
+  PAR                     PELO SINAL      MOEDA   % > 0        N
+  --------------------------------------------------------------
+  binance×bybit              -0.1795    -0.1996    1.3%    1,140
+  bybit×gate                 -0.1841    -0.1994    0.0%    1,140
+  bybit×okx                  -0.1852    -0.1977    0.0%    1,140
+  binance×gate               -0.1853    -0.1986    0.1%    1,140
+  binance×okx                -0.1895    -0.1989    0.1%    1,140
+  binance×bitget             -0.1901    -0.1998    0.0%    1,140
+  bitget×bybit               -0.1905    -0.2031    0.0%    1,140
+  gate×okx                   -0.1935    -0.1996    0.0%    1,140
+  bitget×okx                 -0.1938    -0.2011    0.0%    1,140
+  bitget×gate                -0.1945    -0.2009    0.0%    1,140
+
+  10 par(es) testado(s) · 0 com mediana positiva
+  chance de ao menos 1 positivo por acaso, a 5% : 40%
+
+  ⛔ E CONCENTRAÇÃO NUMA PRAÇA **NÃO** DISTINGUE EFEITO DE ACASO.
+     Os pares COMPARTILHAM praças: se uma flutuar para cima por
+     sorte, TODOS os pares dela ficam positivos de uma vez.
+
+     Medido em bancos sintéticos SEM efeito nenhum: 15 de 20
+     sementes produzem ao menos um falso positivo, e em 14 dessas
+     15 uma única praça aparece em TODOS os positivos.
+
+     Ou seja: o padrão "uma praça domina o topo" é exatamente o que
+     o acaso produz aqui. Ele indica artefato DE PRAÇA — que pode
+     ser real ou sorte — e nunca serve como evidência de efeito.
+
+══════════════════════════════════════════════════════════════════════
+  VEREDITO
+══════════════════════════════════════════════════════════════════════
+
+  melhor período de permanência : 3 dia(s)
+  mediana agregada (todos pares): -0.1901% do notional
+  entradas positivas            : 0.1%  (11,400 entradas)
+
+  MELHOR PAR                    : binance×bybit
+    pelo sinal                  : -0.1795% do notional
+    controle (moeda)            : -0.1996%
+    diferença sinal − moeda     : +0.0201%   ← o que a DECISÃO agrega
+    sobre CAPITAL empregado (÷2): -0.0897% por 3 dia(s)
+
+  ⭐ RETORNO ANUALIZADO SOBRE CAPITAL : -10.35% a.a.
+     (121.7 ciclos por ano, capital preso nas duas praças)
+
+  ── O TETO (custo de entrada → 0, posição mantida) ──
+
+  diferencial bruto do par      : 0.00485 %/dia
+  sobre notional, ao ano        : +1.77%
+  sobre CAPITAL (÷2), ao ano    : +0.89%   ← O TETO REAL
+
+  ⚠ Este é o número que importa, e ele é o MÁXIMO ABSOLUTO: supõe
+    posição mantida para sempre, custo de entrada diluído a zero,
+    zero slippage, zero custo de margem, zero risco de liquidação
+    e o diferencial mantendo a direção indefinidamente.
+    Nenhuma dessas suposições é verdadeira. O número real fica
+    ABAIXO disto, nunca acima.
+
+  ⛔ O TETO É 0.89% AO ANO SOBRE CAPITAL.
+     Não é questão de afinar parâmetro, escolher melhor o momento
+     ou segurar mais tempo — 0.89% é o limite superior da
+     ideia inteira, no cenário mais generoso possível.
+     Operar duas praças em simultâneo, com capital travado nos dois
+     lados e risco de liquidação numa perna, por menos que renda
+     fixa, é assumir risco para render menos que ficar parado.
+
+  ⚠ -10.35% ao ano é MENOS que renda fixa, e isto é o cenário
+    otimista: sem slippage, sem custo de margem, sem risco de
+    liquidação numa perna, com taxa de PREVISÃO em vez de paga.
+    Operar duas praças simultaneamente por esse prêmio é assumir
+    risco de execução para render menos que ficar parado.
+
+  ⛔ NÃO PAGA. Em nenhum período de permanência o diferencial
+     acumulado cobre os 0.20% de entrada e saída.
+
+     E este é o cenário OTIMISTA: não há aqui slippage, nem custo
+     de margem, nem risco de liquidação numa perna, nem o fato de
+     a série histórica ser previsão em vez de taxa paga. Todos
+     empurram para baixo.
+
+  ⚑ A checagem de alcance (R17) foi feita ANTES de investir 30 dias
+    esperando `funding_liquidado` encher. Era essa a função dela.

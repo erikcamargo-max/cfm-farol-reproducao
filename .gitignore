@@ -1,0 +1,16 @@
+# pasta duplicada da montagem — apagar localmente
+geradores/
+
+# bancos gerados pela calibração — recriáveis com semente fixa
+calibracao/*.db
+calibracao/*.db-journal
+calibracao/*.db-wal
+calibracao/saidas/
+# saída dos instrumentos
+CFM_*.txt
+*.bak
+__pycache__/
+*.pyc
+# nada de banco bruto no repositório
+*.sqlite
+*.sqlite3

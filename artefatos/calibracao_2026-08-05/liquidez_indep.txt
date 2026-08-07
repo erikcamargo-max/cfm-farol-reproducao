@@ -1,0 +1,94 @@
+══════════════════════════════════════════════════════════════════════
+  CFM — ρ BAIXO É INDEPENDÊNCIA OU PREÇO PARADO?
+══════════════════════════════════════════════════════════════════════
+  Rodado em: 05/08/2026 21:25
+  Janela   : últimos 7 dias
+  Balde    : 15 min
+
+  ⚑ Viés de negociação não-sincronizada (Scholes-Williams 1977;
+    Dimson 1979): preço que não negocia registra retorno ZERO, e
+    zeros artificiais atenuam a correlação medida em direção a
+    zero — mecanicamente, sem que nada no ativo seja independente.
+
+  tokens : 9
+  grade comum : 673 baldes (30/07 01:15 → 06/08 01:15)
+
+══════════════════════════════════════════════════════════════════════
+  1. AS QUATRO MEDIDAS DE PREÇO PARADO
+══════════════════════════════════════════════════════════════════════
+
+  zeros%      retornos EXATAMENTE zero (preço repetiu)
+  distint%    preços distintos ÷ barras válidas
+  trava       maior sequência de preço idêntico consecutivo
+  |ret| p50   amplitude típica ENTRE AS BARRAS ATIVAS
+
+  ⚠ Ativo travado tem zeros alto, distintos baixo, trava longa — e
+    amplitude GRANDE quando se move, porque acumula o movimento de
+    várias barras num salto só.
+
+  TOKEN     BARRAS   ZEROS%  DISTINT%  TRAVA  |ret| p50       p90
+  ---------------------------------------------------------------
+  AKE          672     0.0%    100.0%      1    0.9777%   2.1922%
+  ALLO         672     0.0%    100.0%      1    0.8571%   2.0431%
+  BNB          672     0.0%    100.0%      1    0.8804%   2.0581%
+  EPIC         672     0.0%    100.0%      1    0.8714%   2.1090%
+  KAITO        672     0.0%    100.0%      1    0.8996%   2.1737%
+  LINK         672     0.0%    100.0%      1    0.8800%   2.1839%
+  RIF          672     0.0%    100.0%      1    0.8633%   2.0181%
+  SOL          672     0.0%    100.0%      1    0.8633%   2.0505%
+
+══════════════════════════════════════════════════════════════════════
+  2. ⭐ O TESTE: ρ EM TODAS AS BARRAS vs SÓ NAS ATIVAS
+══════════════════════════════════════════════════════════════════════
+
+  ρ_todas    sobre TODAS as barras — o que o Artigo 7 reportou
+  ρ_ativas   apenas onde os DOIS ativos se moveram
+
+  ρ_ativas ≫ ρ_todas   →  o ρ baixo era ATENUAÇÃO por barra parada
+  ρ_ativas ≈ ρ_todas   →  a independência é REAL
+
+  ⚠ Condicionar em "os dois se moveram" é seleção. Em séries
+    independentes isso NÃO cria correlação, mas reduz a amostra —
+    por isso o mínimo de 40 barras ativas, e a contagem
+    impressa ao lado.
+
+  TOKEN     ρ_TODAS  ρ_ATIVAS        Δ  N_ATIVAS   LEITURA
+  ----------------------------------------------   ------------------------
+  AKE        -0.095    -0.095   +0.000       672   ✔ independência REAL
+  EPIC        0.010     0.010   +0.000       672   ✔ independência REAL
+  ALLO        0.021     0.021   +0.000       672   ✔ independência REAL
+  RIF         0.024     0.024   +0.000       672   ✔ independência REAL
+  KAITO       0.037     0.037   +0.000       672   ✔ independência REAL
+  BNB         0.700     0.700   +0.000       672   ✔ sem trava — ρ é o que é
+  LINK        0.784     0.784   +0.000       672   ✔ sem trava — ρ é o que é
+  SOL         0.786     0.786   +0.000       672   ✔ sem trava — ρ é o que é
+
+══════════════════════════════════════════════════════════════════════
+  3. O ACHADO DE ATIVOS EFETIVOS SOBREVIVE?
+══════════════════════════════════════════════════════════════════════
+
+  tokens com ρ_todas < 0,20 : 5
+  destes, com barras ativas suficientes : 5
+
+  zeros% mediano nesses tokens : 0.0%
+  quantos sobem ρ em mais de 25% ao condicionar : 0 de 5
+
+  ✔ O ACHADO SOBREVIVE. Os tokens de ρ baixo mantêm ρ baixo mesmo
+    quando se olha só as barras ativas, e a fração de barras
+    paradas é moderada (0%).
+
+    A independência é real, não artefato de preço travado. O
+    achado do Artigo 7 fica blindado contra a crítica mais forte
+    que ele recebeu.
+
+  ⚠ Isso NÃO responde sobre execução: independência estatística
+    não garante profundidade de livro para montar posição.
+
+══════════════════════════════════════════════════════════════════════
+  ⚑ O QUE ESTE TESTE NÃO RESOLVE
+
+  Ele mede se o PREÇO se mexe, não se há LIQUIDEZ para operar. Um
+  ativo pode ter preço variando e livro raso demais para qualquer
+  tamanho relevante. Isso exige dados de profundidade, que não
+  existem nesta base.
+══════════════════════════════════════════════════════════════════════

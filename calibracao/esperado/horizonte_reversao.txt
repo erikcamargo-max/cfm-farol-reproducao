@@ -1,0 +1,79 @@
+══════════════════════════════════════════════════════════════════════
+  CFM — A ARITMÉTICA MUDA EM PRAZO LONGO?
+══════════════════════════════════════════════════════════════════════
+  Rodado em: 05/08/2026 23:33
+  Janela   : últimos 120 dias
+  Custo    : 0.100% por perna (ida e volta)
+
+  ⛔ AVISO DE SELEÇÃO, ANTES DE QUALQUER NÚMERO:
+     a lista de tokens foi construída ao longo do tempo, removendo
+     os que "não andavam". Num teste de MOMENTO isso favorece o
+     resultado de graça. Leia qualquer positivo como TETO.
+
+  tokens : 26
+  grade  : 2,879 horas (120 dias)
+
+══════════════════════════════════════════════════════════════════════
+  1. QUANTO O CUSTO PESA EM CADA PRAZO
+══════════════════════════════════════════════════════════════════════
+
+  O custo é FIXO por operação; o movimento cresce com o prazo. Esta
+  tabela mostra o custo como fração do movimento típico — é ela que
+  diz se a pergunta faz sentido antes de qualquer teste de sinal.
+
+  PRAZO     |RET| p50  |RET| p90   CUSTO/MOV   LEITURA
+  ------------------------------------------   ----------------------
+  4h            1.152      2.830        8.7%   ✔ custo diluído
+  12h           1.992      4.906        5.0%   ✔ custo diluído
+  1d            2.860      7.137        3.5%   ✔ custo diluído
+  3d            5.609     14.050        1.8%   ✔ custo diluído
+  7d            8.257     21.118        1.2%   ✔ custo diluído
+  14d           9.165     22.474        1.1%   ✔ custo diluído
+  30d          12.911     34.085        0.8%   ✔ custo diluído
+
+══════════════════════════════════════════════════════════════════════
+  2. ⭐ MOMENTO TRANSVERSAL — A ORDEM PERSISTE?
+══════════════════════════════════════════════════════════════════════
+
+  Em cada instante t: ordena os tokens pelo retorno dos últimos H.
+  Compra o terço de cima, vende o terço de baixo, segura H.
+  Neutro de mercado — não precisa que o mercado suba.
+  Desconta 0.20% (duas pernas, ida e volta).
+
+  ⚠ JANELAS NÃO SOBREPOSTAS: cada período entra uma vez só. Com
+    entradas a cada hora, 2.800 "observações" seriam a mesma
+    observação repetida, e a mediana pareceria precisa sem ser.
+
+  PRAZO     JANELAS  SPREAD BRUTO   LÍQUIDO   p NULO   VEREDITO
+  --------------------------------------------------   --------------------
+  4h            718       +0.1530   -0.0470   0.0005   ~ passa nulo, não o custo
+  12h           238       +0.6129   +0.4129   0.0005   ✔ passa nulo E custo
+  1d            118       +1.3620   +1.1620   0.0005   ✔ passa nulo E custo
+  3d             38       +0.2351   +0.0351   0.3023   ⛔ não passa o nulo
+  7d             16      -18.9704  -19.1704   1.0000   ⛔ não passa o nulo
+  14d             7       -2.3761   -2.5761   0.8421   ⛔ não passa o nulo
+  30d             2             —         —        —   ⚠ poucas janelas
+
+  SPREAD BRUTO = terço de cima menos terço de baixo, em % no
+  período. LÍQUIDO já desconta 0.20%. p NULO = fração de
+  2,000 embaralhamentos que igualam ou superam o real.
+
+══════════════════════════════════════════════════════════════════════
+  VEREDITO
+══════════════════════════════════════════════════════════════════════
+
+  horizontes testados        : 6
+  chance de ao menos 1 falso : 26%  (a 5%, sem correção)
+  limiar corrigido (Bonf.)   : p < 0.0083
+
+  ✔ SOBREVIVE: 1d
+     spread bruto +1.3620% · líquido +1.1620% · p=0.0005
+     em 118 janelas independentes, com Bonferroni.
+
+  ⚠ E MESMO ASSIM ISSO NÃO É SINAL VERDE:
+     · a lista de tokens é selecionada (leia como TETO)
+     · 118 janelas independentes é pouco para falar de regime
+     · falta slippage, profundidade de livro e o custo de shortear
+       exótico, que às vezes nem é possível
+     Próximo passo obrigatório: repetir numa janela que NÃO foi
+     usada para escolher este horizonte. É a R13.
