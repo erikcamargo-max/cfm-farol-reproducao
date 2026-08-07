@@ -1,7 +1,7 @@
 ══════════════════════════════════════════════════════════════════════
   CFM — O CARRY DE FUNDING PAGA O PRÓPRIO CUSTO?
 ══════════════════════════════════════════════════════════════════════
-  Rodado em: 05/08/2026 23:33
+  Rodado em: 06/08/2026 22:44
   Janela   : últimos 60 dias
   Custo    : 0.200% round-trip (4 pernas)
 
@@ -34,7 +34,7 @@
   2. A COLUNA ESTÁ EM % OU EM FRAÇÃO?
 ══════════════════════════════════════════════════════════════════════
 
-  |funding| mediano na coluna : 0.00622590
+  |funding| mediano na coluna : 0.00622294
   leitura                     : PERCENTUAL (×1)
   fator aplicado              : ×1
 
@@ -73,17 +73,17 @@
 ══════════════════════════════════════════════════════════════════════
 
   ⚠ FORA por intervalo não medido: 5 par(es) (praça,símbolo),
-    7,200 leitura(s) — praças: hyperliquid
+    7,085 leitura(s) — praças: hyperliquid
     Elas voltam quando `funding_liquidado` tiver liquidações
     suficientes para medir o intervalo delas.
 
   CORRETORA       AMOSTRAS   %/DIA p50       p10       p90
   --------------------------------------------------------
-  binance            7,200    -0.00229  -0.06136   0.05750
-  bitget             7,200     0.00050  -0.02891   0.02945
-  bybit              7,200    -0.00048  -0.05759   0.05853
-  gate               7,200     0.00056  -0.02847   0.02768
-  okx                7,200    -0.00082  -0.02973   0.02788
+  binance            7,085    -0.00188  -0.06115   0.05774
+  bitget             7,085     0.00037  -0.02915   0.02928
+  bybit              7,085    -0.00049  -0.05717   0.05843
+  gate               7,085     0.00056  -0.02842   0.02770
+  okx                7,085    -0.00058  -0.02968   0.02799
 
 ══════════════════════════════════════════════════════════════════════
   5. ⭐ ENTRANDO PELO SINAL DO MOMENTO, PAGA?
@@ -99,19 +99,19 @@
 
   H (dias)    ENTRADAS     MEDIANA    % > 0        p90   VEREDITO
   ----------------------------------------------------   ----------------------
-  1             11,800     -0.1901     0.0%    -0.1545   ⛔ não paga
-  3             11,400     -0.1901     0.1%    -0.1189   ⛔ não paga
-  7             10,600     -0.1906     1.8%    -0.0848   ⛔ não paga
-  14             9,200     -0.1916     5.8%    -0.0424   ⛔ não paga
-  30             6,000     -0.1932    10.6%    +0.0073   ⛔ não paga
+  1             11,650     -0.1905     0.0%    -0.1542   ⛔ não paga
+  3             11,250     -0.1914     0.2%    -0.1188   ⛔ não paga
+  7             10,450     -0.1909     1.7%    -0.0842   ⛔ não paga
+  14             9,050     -0.1919     5.6%    -0.0445   ⛔ não paga
+  30             5,850     -0.1950    10.7%    +0.0071   ⛔ não paga
 
   H (dias)     N BRUTO  INDEPENDENTES   (janelas que não se sobrepõem, por par)
   -----------------------------------
-  1             11,800             60
-  3             11,400             20
-  7             10,600              8
-  14             9,200              4  ⚠ poucas
-  30             6,000              2  ⚠ poucas
+  1             11,650             60
+  3             11,250             20
+  7             10,450              8
+  14             9,050              4  ⚠ poucas
+  30             5,850              2  ⚠ poucas
 
   MEDIANA = resultado líquido em % do notional, já descontado o
   custo. p90 = o décimo melhor caso em cada cem.
@@ -121,7 +121,7 @@
     períodos não distinguem borda de regime de mercado.
 
 ──────────────────────────────────────────────────────────────────────
-  5b. POR PAR DE PRAÇAS, em H = 3 dia(s)
+  5b. POR PAR DE PRAÇAS, em H = 1 dia(s)
 ──────────────────────────────────────────────────────────────────────
 
   ⚠ A mediana agregada acima responde "o carry paga em geral". Não é
@@ -135,16 +135,16 @@
 
   PAR                     PELO SINAL      MOEDA   % > 0        N
   --------------------------------------------------------------
-  binance×bybit              -0.1795    -0.1996    1.3%    1,140
-  bybit×gate                 -0.1841    -0.1994    0.0%    1,140
-  bybit×okx                  -0.1852    -0.1977    0.0%    1,140
-  binance×gate               -0.1853    -0.1986    0.1%    1,140
-  binance×okx                -0.1895    -0.1989    0.1%    1,140
-  binance×bitget             -0.1901    -0.1998    0.0%    1,140
-  bitget×bybit               -0.1905    -0.2031    0.0%    1,140
-  gate×okx                   -0.1935    -0.1996    0.0%    1,140
-  bitget×okx                 -0.1938    -0.2011    0.0%    1,140
-  bitget×gate                -0.1945    -0.2009    0.0%    1,140
+  binance×bybit              -0.1836    -0.1990    0.0%    1,165
+  bybit×okx                  -0.1884    -0.2002    0.0%    1,165
+  binance×gate               -0.1887    -0.1993    0.0%    1,165
+  binance×okx                -0.1890    -0.2001    0.0%    1,165
+  binance×bitget             -0.1891    -0.1995    0.0%    1,165
+  bybit×gate                 -0.1894    -0.1999    0.0%    1,165
+  bitget×bybit               -0.1901    -0.2005    0.0%    1,165
+  bitget×gate                -0.1925    -0.2005    0.0%    1,165
+  gate×okx                   -0.1936    -0.2002    0.0%    1,165
+  bitget×okx                 -0.1948    -0.2008    0.0%    1,165
 
   10 par(es) testado(s) · 0 com mediana positiva
   chance de ao menos 1 positivo por acaso, a 5% : 40%
@@ -165,22 +165,22 @@
   VEREDITO
 ══════════════════════════════════════════════════════════════════════
 
-  melhor período de permanência : 3 dia(s)
-  mediana agregada (todos pares): -0.1901% do notional
-  entradas positivas            : 0.1%  (11,400 entradas)
+  melhor período de permanência : 1 dia(s)
+  mediana agregada (todos pares): -0.1905% do notional
+  entradas positivas            : 0.0%  (11,650 entradas)
 
   MELHOR PAR                    : binance×bybit
-    pelo sinal                  : -0.1795% do notional
-    controle (moeda)            : -0.1996%
-    diferença sinal − moeda     : +0.0201%   ← o que a DECISÃO agrega
-    sobre CAPITAL empregado (÷2): -0.0897% por 3 dia(s)
+    pelo sinal                  : -0.1836% do notional
+    controle (moeda)            : -0.1990%
+    diferença sinal − moeda     : +0.0153%   ← o que a DECISÃO agrega
+    sobre CAPITAL empregado (÷2): -0.0918% por 1 dia(s)
 
-  ⭐ RETORNO ANUALIZADO SOBRE CAPITAL : -10.35% a.a.
-     (121.7 ciclos por ano, capital preso nas duas praças)
+  ⭐ RETORNO ANUALIZADO SOBRE CAPITAL : -28.48% a.a.
+     (365.0 ciclos por ano, capital preso nas duas praças)
 
   ── O TETO (custo de entrada → 0, posição mantida) ──
 
-  diferencial bruto do par      : 0.00485 %/dia
+  diferencial bruto do par      : 0.00486 %/dia
   sobre notional, ao ano        : +1.77%
   sobre CAPITAL (÷2), ao ano    : +0.89%   ← O TETO REAL
 
@@ -199,7 +199,7 @@
      lados e risco de liquidação numa perna, por menos que renda
      fixa, é assumir risco para render menos que ficar parado.
 
-  ⚠ -10.35% ao ano é MENOS que renda fixa, e isto é o cenário
+  ⚠ -28.48% ao ano é MENOS que renda fixa, e isto é o cenário
     otimista: sem slippage, sem custo de margem, sem risco de
     liquidação numa perna, com taxa de PREVISÃO em vez de paga.
     Operar duas praças simultaneamente por esse prêmio é assumir

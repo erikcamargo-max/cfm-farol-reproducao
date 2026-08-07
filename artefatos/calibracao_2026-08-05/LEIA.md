@@ -91,9 +91,21 @@ Dois bancos com ρ medido igualmente baixo e verdades opostas — e o
 instrumento separa os dois. **É essa dupla que sustenta o Artigo 7**,
 não a anterior.
 
-⚠ **Um caso não fecha.** O EPIC saiu como `~ independe, mas 86%
-parado`: o instrumento não cravou a atenuação, embora tenha
-carregado o aviso de trava junto. Quatro de cinco tokens marcados,
-um intermediário. O veredito agregado está certo; a precisão por
-token não é de 100%, e dizer o contrário seria vender o que não se
-mediu.
+⚠ **Um caso não fecha — e ele se move.** Em cada execução, **um
+dos cinco** tokens travados sai como `~ independe, mas 8x% parado`
+em vez de `⛔ ATENUAÇÃO`. Quatro de cinco marcados, um intermediário.
+
+O detalhe que só apareceu depois de rodar em três máquinas
+diferentes: **não é sempre o mesmo token.** Numa execução foi o
+EPIC, noutra o AKE, noutra o KAITO. A janela dos bancos é relativa
+ao instante da geração, os dados mudam um pouco, e o token que está
+em cima do limiar cai ora de um lado ora do outro.
+
+⚑ Isso não é ruído da comparação — é **propriedade do instrumento**.
+Existe uma faixa de fronteira em que a decisão por token não é
+estável, e a honestidade exige dizer isso em vez de escolher a
+execução em que os cinco fecharam.
+
+O que **é** estável, nas três máquinas e em todas as execuções, é o
+veredito agregado: `⛔ O ACHADO NÃO SOBREVIVE`. É esse que sustenta
+o Artigo 7, e é só esse que a comparação com `esperado/` verifica.

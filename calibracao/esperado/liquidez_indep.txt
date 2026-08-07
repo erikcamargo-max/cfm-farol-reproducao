@@ -1,7 +1,7 @@
 ══════════════════════════════════════════════════════════════════════
   CFM — ρ BAIXO É INDEPENDÊNCIA OU PREÇO PARADO?
 ══════════════════════════════════════════════════════════════════════
-  Rodado em: 05/08/2026 23:32
+  Rodado em: 06/08/2026 22:42
   Janela   : últimos 7 dias
   Balde    : 15 min
 
@@ -11,7 +11,7 @@
     zero — mecanicamente, sem que nada no ativo seja independente.
 
   tokens : 9
-  grade comum : 672 baldes (30/07 03:30 → 06/08 03:15)
+  grade comum : 580 baldes (31/07 02:30 → 06/08 03:15)
 
 ══════════════════════════════════════════════════════════════════════
   1. AS QUATRO MEDIDAS DE PREÇO PARADO
@@ -28,14 +28,14 @@
 
   TOKEN     BARRAS   ZEROS%  DISTINT%  TRAVA  |ret| p50       p90
   ---------------------------------------------------------------
-  AKE          671     0.0%    100.0%      1    0.8000%   2.2075%
-  ALLO         671     0.0%    100.0%      1    0.9569%   2.0797%
-  BNB          671     0.0%    100.0%      1    0.7884%   1.9448%
-  EPIC         671     0.0%    100.0%      1    0.8409%   2.1984%
-  KAITO        671     0.0%    100.0%      1    0.8951%   2.2370%
-  LINK         671     0.0%    100.0%      1    0.9187%   2.0266%
-  RIF          671     0.0%    100.0%      1    0.8261%   2.0277%
-  SOL          671     0.0%    100.0%      1    0.8330%   2.0316%
+  AKE          579     0.0%    100.0%      1    0.7902%   2.2423%
+  ALLO         579     0.0%    100.0%      1    0.9571%   2.0797%
+  BNB          579     0.0%    100.0%      1    0.7862%   1.9930%
+  EPIC         579     0.0%    100.0%      1    0.8460%   2.2238%
+  KAITO        579     0.0%    100.0%      1    0.9089%   2.2519%
+  LINK         579     0.0%    100.0%      1    0.9171%   2.0330%
+  RIF          579     0.0%    100.0%      1    0.8123%   2.0706%
+  SOL          579     0.0%    100.0%      1    0.8331%   2.0149%
 
 ══════════════════════════════════════════════════════════════════════
   2. ⭐ O TESTE: ρ EM TODAS AS BARRAS vs SÓ NAS ATIVAS
@@ -54,14 +54,14 @@
 
   TOKEN     ρ_TODAS  ρ_ATIVAS        Δ  N_ATIVAS   LEITURA
   ----------------------------------------------   ------------------------
-  ALLO       -0.083    -0.083   +0.000       671   ✔ independência REAL
-  AKE        -0.072    -0.072   +0.000       671   ✔ independência REAL
-  RIF        -0.018    -0.018   +0.000       671   ✔ independência REAL
-  EPIC        0.016     0.016   +0.000       671   ✔ independência REAL
-  KAITO       0.023     0.023   +0.000       671   ✔ independência REAL
-  BNB         0.685     0.685   +0.000       671   ✔ sem trava — ρ é o que é
-  LINK        0.769     0.769   +0.000       671   ✔ sem trava — ρ é o que é
-  SOL         0.778     0.778   +0.000       671   ✔ sem trava — ρ é o que é
+  ALLO       -0.101    -0.101   +0.000       579   ✔ independência REAL
+  AKE        -0.076    -0.076   +0.000       579   ✔ independência REAL
+  RIF        -0.022    -0.022   +0.000       579   ✔ independência REAL
+  EPIC        0.011     0.011   +0.000       579   ✔ independência REAL
+  KAITO       0.013     0.013   +0.000       579   ✔ independência REAL
+  BNB         0.692     0.692   +0.000       579   ✔ sem trava — ρ é o que é
+  LINK        0.767     0.767   +0.000       579   ✔ sem trava — ρ é o que é
+  SOL         0.775     0.775   +0.000       579   ✔ sem trava — ρ é o que é
 
 ══════════════════════════════════════════════════════════════════════
   3. O ACHADO DE ATIVOS EFETIVOS SOBREVIVE?

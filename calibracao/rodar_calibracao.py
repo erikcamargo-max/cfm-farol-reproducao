@@ -119,6 +119,30 @@ def veredito(txt):
 #   código — os dígitos saem antes da comparação.
 _NUM = re.compile(r"[-+]?\d[\d.,]*")
 
+# ⛔ AS LINHAS DE TABELA NAO PODEM ENTRAR NA COMPARACAO.
+#   Duas razoes, descobertas em execucoes reais:
+#
+#   1. O ALINHAMENTO CARREGA O NUMERO. "-0.021" tem seis caracteres
+#      e "0.021" tem cinco; o sinal de menos desloca a coluna. Apagar
+#      os digitos nao apaga o espacamento que eles produziram.
+#
+#   2. TOKEN NO LIMIAR ALTERNA DE VEREDITO. A janela dos bancos e
+#      relativa a AGORA, entao os dados mudam um pouco a cada
+#      execucao. Um token que fica em cima do limiar cai ora de um
+#      lado, ora do outro — e isso é uma propriedade REAL do
+#      instrumento, nao um defeito da comparacao.
+#
+# ⚑ O QUE PRECISA SE REPETIR É O VEREDITO DO INSTRUMENTO, nao a
+#   classificacao de cada linha da tabela. Linha de veredito comeca
+#   com o simbolo; linha de tabela comeca com o nome do token. É
+#   isso que o filtro abaixo separa.
+#
+# ⚠ E o que se perde fica registrado: a instabilidade de fronteira
+#   some do alarme, mas continua impressa no relatorio completo, que
+#   o fluxo guarda como artefato a cada execucao.
+_INICIO = ("✔", "⛔", "⚠", "⚑", "~", "VEREDITO", "LEITURA", "CONCLUSÃO")
+_ESPACO = re.compile(r"\s+")
+
 
 def so_veredito(linhas):
     """apaga os números, ordena, e mantém só a classificação
@@ -144,7 +168,9 @@ def so_veredito(linhas):
       a ignorá-lo — e no dia em que a divergência for real, ela
       passa junto com o ruído.
     """
-    return sorted(_NUM.sub("#", l) for l in linhas)
+    return sorted(
+        _ESPACO.sub(" ", _NUM.sub("#", l)).strip()
+        for l in linhas if l.strip().startswith(_INICIO))
 
 
 def main():

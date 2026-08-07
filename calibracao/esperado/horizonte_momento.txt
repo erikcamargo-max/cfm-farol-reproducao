@@ -1,7 +1,7 @@
 ══════════════════════════════════════════════════════════════════════
   CFM — A ARITMÉTICA MUDA EM PRAZO LONGO?
 ══════════════════════════════════════════════════════════════════════
-  Rodado em: 05/08/2026 23:32
+  Rodado em: 06/08/2026 22:42
   Janela   : últimos 120 dias
   Custo    : 0.100% por perna (ida e volta)
 
@@ -11,7 +11,7 @@
      resultado de graça. Leia qualquer positivo como TETO.
 
   tokens : 26
-  grade  : 2,879 horas (120 dias)
+  grade  : 2,856 horas (119 dias)
 
 ══════════════════════════════════════════════════════════════════════
   1. QUANTO O CUSTO PESA EM CADA PRAZO
@@ -23,13 +23,13 @@
 
   PRAZO     |RET| p50  |RET| p90   CUSTO/MOV   LEITURA
   ------------------------------------------   ----------------------
-  4h            1.153      2.841        8.7%   ✔ custo diluído
-  12h           2.004      4.933        5.0%   ✔ custo diluído
-  1d            2.916      7.242        3.4%   ✔ custo diluído
-  3d            6.094     14.750        1.6%   ✔ custo diluído
-  7d           10.243     26.737        1.0%   ✔ custo diluído
-  14d          17.997     45.889        0.6%   ✔ custo diluído
-  30d          39.478     91.063        0.3%   ✔ custo diluído
+  4h            1.145      2.831        8.7%   ✔ custo diluído
+  12h           1.988      4.968        5.0%   ✔ custo diluído
+  1d            2.951      7.283        3.4%   ✔ custo diluído
+  3d            5.833     14.487        1.7%   ✔ custo diluído
+  7d           10.607     25.922        0.9%   ✔ custo diluído
+  14d          18.967     44.879        0.5%   ✔ custo diluído
+  30d          40.339     90.450        0.2%   ✔ custo diluído
 
 ══════════════════════════════════════════════════════════════════════
   2. ⭐ MOMENTO TRANSVERSAL — A ORDEM PERSISTE?
@@ -46,12 +46,12 @@
 
   PRAZO     JANELAS  SPREAD BRUTO   LÍQUIDO   p NULO   VEREDITO
   --------------------------------------------------   --------------------
-  4h            718       +0.1790   -0.0210   0.0005   ~ passa nulo, não o custo
-  12h           238       +0.6743   +0.4743   0.0005   ✔ passa nulo E custo
-  1d            118       +1.7777   +1.5777   0.0005   ✔ passa nulo E custo
-  3d             38       +7.0562   +6.8562   0.0005   ✔ passa nulo E custo
-  7d             16      +21.6168  +21.4168   0.0005   ✔ passa nulo E custo
-  14d             7      +41.3315  +41.1315   0.0005   ✔ passa nulo E custo
+  4h            712       +0.2000   +0.0000   0.0005   ✔ passa nulo E custo
+  12h           236       +0.7392   +0.5392   0.0005   ✔ passa nulo E custo
+  1d            117       +1.9247   +1.7247   0.0005   ✔ passa nulo E custo
+  3d             38       +7.5183   +7.3183   0.0005   ✔ passa nulo E custo
+  7d             15      +20.1046  +19.9046   0.0005   ✔ passa nulo E custo
+  14d             7      +42.1532  +41.9532   0.0005   ✔ passa nulo E custo
   30d             2             —         —        —   ⚠ poucas janelas
 
   SPREAD BRUTO = terço de cima menos terço de baixo, em % no
@@ -67,7 +67,7 @@
   limiar corrigido (Bonf.)   : p < 0.0083
 
   ✔ SOBREVIVE: 14d
-     spread bruto +41.3315% · líquido +41.1315% · p=0.0005
+     spread bruto +42.1532% · líquido +41.9532% · p=0.0005
      em 7 janelas independentes, com Bonferroni.
 
   ⚠ E MESMO ASSIM ISSO NÃO É SINAL VERDE:
