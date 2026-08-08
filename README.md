@@ -72,6 +72,11 @@ de geração de sinal** — são código de medida, não de operação.
 | `cfm_v8_monitor_poder.py` | Artigo 2 — poder estatístico como grandeza vigiada |
 | `cfm_v8_inspecao.py` | auditoria de esquema e de época |
 | `cfm_tools_diagnostico.py` | inspeção geral do banco |
+| `recalcular_artigo1.py` | Artigo 1 — contagem, borda, score, custo em R |
+| `bootstrap_borda.py` | Artigo 1 — IC por bloco diário e piso medido |
+| `conferir_sinais.py` | Artigo 1 — varredura das regras de inclusão |
+| `arqueologia_journal.py` | Artigo 1 — `id` × `ts`, blocos, resolução em lote |
+| `corte_por_resolucao.py` | Artigo 1 — prefixo por data de resolução |
 
 Todos aceitam `--db caminho.db`. Nenhum precisa de arquivo de
 configuração privado — quando não encontram um, caem para o `--db`.
@@ -122,6 +127,25 @@ documenta.
 caso, e o número que interessa é a taxa de falso positivo no banco
 **sem** efeito: ela precisa bater com o alfa declarado.
 
+#### ⛔ O que **não** está calibrado
+
+`cfm_tools_concorrencia.py` está neste repositório **sem calibração
+publicada.** As cinco sementes previstas para ele existem em
+`gerar_bancos.py`; os geradores correspondentes, não. Rodar
+`rodar_calibracao.py` não exercita este instrumento.
+
+Isso importa porque o Artigo 4 é justamente onde ele mais errou — a
+Cadeia 1 do anexo mostra quatro versões e quatro vereditos
+diferentes, incluindo um `PARADA GERAL` num banco sem falha
+plantada. O instrumento em circulação é a v4, e a v4 **não passou
+pelo teste que reprovou a v3**.
+
+Fica declarado, e não ressalvado no rodapé: **as conclusões do
+Artigo 4 sobre co-ausência repousam num instrumento cuja taxa de
+falso positivo não foi medida.** Um gerador que planta parada
+conhecida — grupo, cego, fatia, API — é a contribuição mais útil que
+alguém pode mandar para cá.
+
 ### `dados_derivados/`
 
 Gerados por `exportar_derivados.py`, que lê o banco de coleta em
@@ -145,6 +169,11 @@ errado e foram substituídos**. Entre eles:
 - o que concluiu `✔ SOBREVIVE À ARITMÉTICA` e foi destruído três dias
   depois por um fator de conversão de hora
 - o que acusou `PARADA GERAL` num banco com **zero** falhas plantadas
+
+E `CFM_COBERTURA_HORA.txt`, o relatório que produziu o viés de
+amostragem do Artigo 3. O cabeçalho dele traz a janela e a data da
+execução — **porque número sem janela não se reconstrói, e artefato
+sem data não prova qual número ele sustenta.**
 
 > Saída autodestrutiva é evidência de autenticidade. Narrativa
 > fabricada é internamente coerente, porque foi escrita de uma vez só.
@@ -267,7 +296,7 @@ Dados e relatórios (`dados_derivados/`, `artefatos/`):
 ├── social-preview-1280x640.png
 ├── .github/workflows/
 │   └── calibracao.yml      roda a calibração a cada envio
-├── instrumentos/           14 ferramentas de medida
+├── instrumentos/           19 ferramentas de medida
 ├── calibracao/
 │   ├── gerar_bancos.py     verdade plantada, semente fixa
 │   ├── rodar_calibracao.py roda e mostra os vereditos

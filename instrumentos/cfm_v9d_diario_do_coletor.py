@@ -308,22 +308,24 @@ def achar(nome):
 def abrir_ro(db):
     """Abre somente-leitura AGUENTANDO o caminho real do projeto.
 
-    ⛔ O ERRO: eu escrevi `sqlite3.connect(f"file:{db}?mode=ro", uri=True)`
-      e ele estourou com "unable to open database file" na máquina do
-      o Autor. O caminho é:
+    ⛔ O ERRO: a versão anterior era
+      `sqlite3.connect(f"file:{db}?mode=ro", uri=True)`, e ela estourou
+      com "unable to open database file" na máquina do Autor. O caminho
+      tinha esta forma:
 
-        C:\\Users\\Doutor PC\\OneDrive\\Desktop\\# TRADER #\\...
+        C:\\Users\\Nome Com Espaco\\Nuvem\\Desktop\\# TRADER #\\...
 
-      Em URI, `#` abre FRAGMENTO. O caminho é cortado em "...Desktop\\"
-      e o resto vira fragmento descartado. O espaço em "Doutor PC" e em
-      "# TRADER #" é o segundo problema.
+      Dois defeitos, e o primeiro é invisível: em URI, `#` abre
+      FRAGMENTO. O caminho é cortado em "...Desktop\\" e todo o resto
+      vira fragmento descartado. O segundo é o espaço, em "Nome Com
+      Espaco" e em "# TRADER #".
 
     ⚑ LIÇÃO (R21): montar URI por concatenação de string é bug à espera
       de um caminho de verdade. `Path.as_uri()` percent-encoda `#`,
       espaço e acento; a f-string não encoda nada. E o caminho do
       usuário NÃO é um detalhe cosmético — é entrada do programa.
 
-      Note que o erro só apareceu na máquina dele. Nos meus bancos de
+      Note onde o erro apareceu: só na máquina de verdade. Nos bancos de
       teste o caminho era /tmp/tc/b1.db, sem um único caractere
       problemático. Teste que só usa caminho limpo não testa isto.
     """
