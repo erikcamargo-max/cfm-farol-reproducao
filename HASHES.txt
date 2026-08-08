@@ -5,9 +5,9 @@
 # Os bancos .db da calibração NÃO entram: são recriáveis com
 # semente fixa, e a janela é relativa ao instante da geração.
 
-fdf8ad786f2c272943e9c6559aa55d952d199e37d4102e317ae884086d1ad521  .gitattributes
+3e621b6d548e7161a0b6724fb2d80df6c37d67e4ecfbf2fe88db1c8f76f41fff  .gitattributes
 e7d9b94bb600b5011a797aa5e73f15e79fc5403053f0edb557215865518fad1a  .github/workflows/calibracao.yml
-fbed4ecbdcabe226ea6c2ffc02c6f62c466f09349da22a472fb2667155ed9c72  .gitignore
+8f5efcf3171f518a36bedc331bbb365e925a3f4b34ca868322e78d6f78eb819a  .gitignore
 8eee493590dcfa22190d6abe9a3be4c29a227edd44776e44de9afd37dad437c7  artefatos/calibracao_2026-08-05/carry_estrutural.txt
 cf3530672242fe118e4eb8680c4fb9f28afbf4378122668b7487a176c39296ff  artefatos/calibracao_2026-08-05/carry_neutro.txt
 ac106dbafb006910189f193719d9c8df5d1483a3f3bb02b53ce17c01b964d92f  artefatos/calibracao_2026-08-05/carry_unidade.txt

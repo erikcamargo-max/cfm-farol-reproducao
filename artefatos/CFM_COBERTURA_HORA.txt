@@ -1,0 +1,102 @@
+══════════════════════════════════════════════════════════════════════
+  CFM — A FALTA DE COLETA TEM HORA MARCADA?
+══════════════════════════════════════════════════════════════════════
+  Rodado em: 07/08/2026 21:08
+  Janela   : últimos 153 dias
+  Fuso     : UTC-3 (horário local)
+  Balde    : 15 min
+
+  linhas lidas           : 338,530
+  baldes possíveis       : 14,057
+  baldes com coleta      : 11,076
+  cobertura global       : 78.8%
+
+══════════════════════════════════════════════════════════════════════
+  1. COBERTURA POR HORA DO DIA (local)
+══════════════════════════════════════════════════════════════════════
+
+  HORA   COBERTURA                           |ret| BTC %  AMOSTRA
+  ----------------  ----------------------  ---------------------
+  00h       84.5%  ███████████████████···        0.0951      161
+  01h       83.3%  ██████████████████····        0.0693      162
+  02h       82.3%  ██████████████████····        0.0889      160
+  03h       82.3%  ██████████████████····        0.0855      160
+  04h       82.3%  ██████████████████····        0.0677      160
+  05h       82.5%  ██████████████████····        0.0792      160
+  06h       83.2%  ██████████████████····        0.0733      164
+  07h       84.0%  ██████████████████····        0.0762      164
+  08h       55.2%  ████████████··········        0.0588       88
+  09h       70.4%  ███████████████·······        0.0970      103
+  10h       82.7%  ██████████████████····        0.1356      154
+  11h       82.4%  ██████████████████····        0.1280      158
+  12h       82.4%  ██████████████████····        0.1133      154
+  13h       78.9%  █████████████████·····        0.1132      141
+  14h       79.5%  █████████████████·····        0.1049      145
+  15h       80.3%  ██████████████████····        0.0987      152
+  16h       83.0%  ██████████████████····        0.0753      156
+  17h       84.4%  ███████████████████···        0.0678      165
+  18h       77.9%  █████████████████·····        0.0902      138
+  19h       65.9%  ███████████████·······        0.1044      106
+  20h       57.2%  █████████████·········        0.0874      106
+  21h       76.2%  █████████████████·····        0.1125      139
+  22h       84.7%  ███████████████████···        0.1162      166
+  23h       85.2%  ███████████████████···        0.0952      168
+
+  cobertura : min 55.2%  ·  max 85.2%  ·  razão 1.54×
+  movimento : min 0.0588%  ·  max 0.1356%  ·  razão 2.31×
+
+══════════════════════════════════════════════════════════════════════
+  2. ⭐ QUANTO ISSO ENVIESA, DE FATO
+══════════════════════════════════════════════════════════════════════
+
+  ✔ Todas as 24 horas têm dado. O viés é calculável.
+
+  |ret| médio com cobertura UNIFORME : 0.09308%
+  |ret| médio com a cobertura REAL   : 0.09338%
+  viés                               : +0.32%
+
+  ✔ VIÉS DESPREZÍVEL (+0.32%). A falta tem hora marcada, mas as
+    horas que faltam não são diferentes das que sobram. Amostragem
+    descontínua, aqui, não estraga nem os valores absolutos.
+
+  ⚑ ESTE INSTRUMENTO NÃO TRAZ MAIS O TESTE INDIRETO.
+    Uma versão anterior comparava cobertura e movimento por posto
+    (Spearman) como "evidência indireta". Uma bateria de 20
+    sementes por caso mostrou que ele acusava relação em banco SEM
+    efeito plantado tanto quanto em banco COM — e três tentativas
+    de conserto deram, na ordem: piora, falso negativo, e poder de
+    30%. Um teste que não passa na própria calibração não entra no
+    relatório.
+
+══════════════════════════════════════════════════════════════════════
+  3. E POR DIA DA SEMANA?
+══════════════════════════════════════════════════════════════════════
+
+  A rotina é de segunda a sábado. Se o domingo tiver cobertura
+  muito diferente, ele vira uma sub-amostra própria — e fim de
+  semana em cripto costuma ter liquidez e volatilidade distintas.
+
+  DIA    COBERTURA                            BALDES
+  ----------------  --------------------------------
+  seg        81.5%  ██████████████████····     2,016
+  ter        84.2%  ███████████████████···     2,016
+  qua        75.8%  █████████████████·····     2,016
+  qui        82.4%  ██████████████████····     2,016
+  sex        75.6%  █████████████████·····     2,016
+  sáb        74.6%  ████████████████······     1,961
+  dom        77.3%  █████████████████·····     2,016
+
+══════════════════════════════════════════════════════════════════════
+  O QUE FAZER COM ISTO
+══════════════════════════════════════════════════════════════════════
+
+  ⚑ A REGRA NÃO É CONTINUIDADE — É INDEPENDÊNCIA.
+    Uma série com 82% de cobertura e falta aleatória vale mais que
+    uma com 95% e falta sistemática. O que este relatório mede é
+    de qual das duas se trata, e a resposta está na seção 2.
+
+  ⚠ E há um limite honesto aqui: o viés foi medido no |retorno| do
+    BTC. Se algum token exótico tiver perfil de sessão MUITO
+    diferente do BTC, o viés dele pode ser outro. Para os majors,
+    que andam com o BTC, esta medida serve.
+══════════════════════════════════════════════════════════════════════

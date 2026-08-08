@@ -6,14 +6,26 @@ calibracao/*.db
 calibracao/*.db-journal
 calibracao/*.db-wal
 calibracao/saidas/
-# saída dos instrumentos
-CFM_*.txt
+# ⛔ AQUI MOROU UM ERRO CARO. A regra era `CFM_*.txt`, sem âncora,
+#    e o git aplica padrão sem barra em TODA subpasta. Ela engoliu
+#    `artefatos/CFM_COBERTURA_HORA.txt` — o artefato que o livro
+#    cita como prova do viés do Artigo 3 — em silêncio. O `git add`
+#    não reclama do que está ignorado.
+#
+#    Quem pegou foi o `gerar_hashes.py --conferir` no CI: o hash
+#    saiu do disco, o clone não tinha o arquivo, e deu ⛔ AUSENTE.
+#
+# ⚑ A regra agora diz ONDE, não só O QUÊ. A barra no início ancora
+#    na raiz; sem ela, o padrão vale em qualquer profundidade.
+#    `artefatos/` é onde a saída de instrumento vira prova — nunca
+#    pode ser ignorada.
+/CFM_*.txt
+/instrumentos/CFM_*.txt
+/replicar/CFM_*.txt
+/calibracao/CFM_*.txt
 *.bak
 __pycache__/
 *.pyc
 # nada de banco bruto no repositório
 *.sqlite
 *.sqlite3
-
-# pacotes de transferencia, nao pertencem ao repo
-*.zip

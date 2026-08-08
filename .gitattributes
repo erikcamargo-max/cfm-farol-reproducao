@@ -1,6 +1,6 @@
-﻿# ════════════════════════════════════════════════════════════════
-#  SEM CONVERSAO DE FIM DE LINHA — os bytes tem que ser os mesmos
-# ════════════════════════════════════════════════════════════════
+# ----------------------------------------------------------------
+#  SEM CONVERSAO DE FIM DE LINHA - os bytes tem que ser os mesmos
+# ----------------------------------------------------------------
 #
 # O Git, por padrao, guarda LF e entrega CRLF ao clonar no Windows.
 # Num repositorio comum isso e conveniente. Aqui e destrutivo:
@@ -12,5 +12,16 @@
 # garantia de integridade que o repositorio oferece.
 #
 # `* -text` desliga a conversao para todos os arquivos.
+#
+# NOTA SOBRE ESTE ARQUIVO EM SI: so ASCII, e sem BOM.
+# A versao anterior abria com uma moldura de caracteres de caixa e
+# tinha BOM. O BOM empurra o `#` para o segundo byte, a linha deixa
+# de ser comentario, e o git passa a imprimir
+#
+#   "======== is not a valid attribute name: .gitattributes:1"
+#
+# em toda operacao. O `* -text` continuava valendo, entao nada
+# quebrava - so aparecia um erro permanente que ninguem lia.
+# Aviso que aparece sempre deixa de ser aviso.
 
 * -text
